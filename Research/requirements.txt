@@ -1,0 +1,14 @@
+chromadb==0.4.22
+pymongo==4.6.1
+pillow==10.2.0
+transformers==4.36.2
+torch==2.1.2
+torchvision==0.16.2
+sentence-transformers==2.2.2
+
+
+
+
+
+
+
