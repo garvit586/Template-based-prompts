@@ -1,0 +1,39 @@
+{
+  "template_id": "comm_inv_us_standard",
+  "template_name": "Commercial Invoice - US Standard Format",
+  "document_type": "Commercial Invoice",
+  "sample_documents": [
+    "COMMERCIAL INVOICE\n\nInvoice No: INV-2024-001\nDate: 2024-01-15\n\nSHIPPER/EXPORTER:\nABC Trading Company\n123 Export Street\nNew York, NY 10001, USA\n\nCONSIGNEE/IMPORTER:\nXYZ Corporation Ltd\n456 Import Avenue\nLondon, UK W1A 1AA\n\nDESCRIPTION OF GOODS:\n1. Electronic Components - Model A123 - Qty: 100 - Unit Price: $10.00 - Total: $1,000.00\n2. Circuit Boards - Model B456 - Qty: 50 - Unit Price: $30.00 - Total: $1,500.00\n\nTOTAL AMOUNT: $2,500.00 USD\n\nPayment Terms: 30 Days Net\nShipping Terms: FOB New York",
+    "COMMERCIAL INVOICE\n\nInvoice Number: CI-2024-045\nInvoice Date: 2024-02-20\n\nFrom: ABC Trading Company, USA\nTo: XYZ Corporation Ltd, UK\n\nItems:\n- Product Code: EC-001, Description: Electronic Components, Quantity: 200, Price: $2000\n- Product Code: CB-002, Description: Circuit Boards, Quantity: 100, Price: $3000\n\nTotal Value: $5,000.00 USD\nPayment: Letter of Credit\nIncoterms: CIF London"
+  ],
+  "prompt_text": "You are a document extraction expert. Extract the following information from this commercial invoice:\n\n1. Invoice Number/ID\n2. Invoice Date\n3. Shipper/Exporter Name and Address\n4. Consignee/Importer Name and Address\n5. List of items/goods with:\n   - Description\n   - Quantity\n   - Unit Price\n   - Total Price\n6. Total Invoice Amount\n7. Currency\n8. Payment Terms\n9. Shipping Terms/Incoterms\n\nReturn the extracted data in a structured JSON format that matches the provided schema. If a field is not found in the document, set its value to null.",
+  "extraction_schema": {
+    "invoice_number": "string",
+    "invoice_date": "string (YYYY-MM-DD format)",
+    "shipper": {
+      "name": "string",
+      "address": "string"
+    },
+    "consignee": {
+      "name": "string",
+      "address": "string"
+    },
+    "items": [
+      {
+        "description": "string",
+        "quantity": "number",
+        "unit_price": "number",
+        "total_price": "number"
+      }
+    ],
+    "total_amount": "number",
+    "currency": "string (ISO code)",
+    "payment_terms": "string",
+    "shipping_terms": "string"
+  },
+  "system_message": "You are an expert in extracting structured data from commercial invoices. Be precise and accurate.",
+  "version": "1.0",
+  "description": "Standard commercial invoice format used by US exporters"
+}
+
+

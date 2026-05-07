@@ -1,0 +1,7 @@
+"""
+Prompt Database - Template-based Document Extraction System
+"""
+
+__version__ = "1.0.0"
+
+

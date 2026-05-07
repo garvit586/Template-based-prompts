@@ -1,0 +1,35 @@
+{
+  "template_id": "packing_list_standard",
+  "template_name": "Packing List - Standard Format",
+  "document_type": "Packing List",
+  "sample_documents": [
+    "PACKING LIST\n\nPacking List No: PL-2024-001\nDate: January 15, 2024\n\nSHIPPER: ABC Trading Company\nCONSIGNEE: XYZ Corporation Ltd\n\nInvoice Reference: INV-2024-001\n\nPACKAGE DETAILS:\nCarton 1: Weight: 25 kg, Dimensions: 50x40x30 cm\nContents: Electronic Components (100 pcs)\n\nCarton 2: Weight: 30 kg, Dimensions: 60x50x40 cm\nContents: Circuit Boards (50 pcs)\n\nTOTAL PACKAGES: 2 Cartons\nTOTAL WEIGHT: 55 kg\nTOTAL VOLUME: 0.18 CBM",
+    "PACKING LIST\nPL#: 2024-PL-045 | Date: 02/20/2024\n\nShipper: ABC Trading Company, USA\nConsignee: XYZ Corp, UK\nRelated Invoice: CI-2024-045\n\nPackage Summary:\n- Box 1: 40kg, 80x60x50cm, Contents: Electronic Parts (200 units)\n- Box 2: 45kg, 80x60x50cm, Contents: Circuit Boards (100 units)\n- Box 3: 35kg, 70x50x40cm, Contents: Accessories & Cables\n\nTotal: 3 boxes, 120kg, 0.38m³"
+  ],
+  "prompt_text": "Extract packing information from this packing list:\n\n1. Packing List Number\n2. Date\n3. Shipper name\n4. Consignee name\n5. Related Invoice Number (if mentioned)\n6. Package details for each package:\n   - Package number/identifier\n   - Weight\n   - Dimensions\n   - Contents/Description\n7. Summary totals:\n   - Total number of packages\n   - Total weight\n   - Total volume\n\nReturn as structured JSON matching the schema.",
+  "extraction_schema": {
+    "packing_list_number": "string",
+    "date": "string",
+    "shipper_name": "string",
+    "consignee_name": "string",
+    "related_invoice": "string",
+    "packages": [
+      {
+        "package_id": "string",
+        "weight": "string",
+        "dimensions": "string",
+        "contents": "string"
+      }
+    ],
+    "totals": {
+      "total_packages": "number",
+      "total_weight": "string",
+      "total_volume": "string"
+    }
+  },
+  "system_message": "You are an expert in extracting data from packing lists.",
+  "version": "1.0",
+  "description": "Standard packing list format for international shipments"
+}
+
+
